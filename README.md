@@ -1,10 +1,12 @@
 # Athens MI Area Radio Frequencies
 
 Amateur radio frequency reference for a **50-mile radius of Athens, MI** (Calhoun County).
-Covers 2m and 70cm repeaters, simplex, SKYWARN/emergency, and NOAA weather frequencies.
+Covers HF calling, 6m, 10m, 2m, and 70cm repeaters, simplex, SKYWARN/emergency, and NOAA weather.
 
-Radio: **Yaesu FTM-300D** (C4FM/Fusion dual-band mobile)
-Programming software: **ADMS-12** (free from Yaesu)
+| Radio | File | Software |
+|---|---|---|
+| Yaesu FTM-300D (2m/70cm mobile) | `athens_mi_channels.csv` | ADMS-12 (free from Yaesu) |
+| Yaesu FT-857D (HF/6m/2m/70cm) | `ft857d_channels.csv` | ADMS-4 (free from Yaesu) |
 
 ---
 
@@ -61,10 +63,9 @@ Standard ARES/RACES simplex: **146.520** (2m) / **446.000** (70cm)
 
 ---
 
-## ADMS-12 Import
+## Programming
 
-The file `athens_mi_channels.csv` is formatted for import into **Yaesu ADMS-12**:
-
+### FTM-300D → ADMS-12 (`athens_mi_channels.csv`)
 1. Download ADMS-12 free from Yaesu's website
 2. Open ADMS-12 → click the **Memory** tab
 3. Export one channel first to verify column order matches your version
@@ -73,6 +74,43 @@ The file `athens_mi_channels.csv` is formatted for import into **Yaesu ADMS-12**
 
 > Channels marked **C4FM Fusion** (K8KZO, K8BMI) will work in digital DN mode on the FTM-300D.
 > The W8DF D-STAR repeater will only work in analog FM mode on the FTM-300D (D-STAR is ICOM only).
+
+### FT-857D → ADMS-4 (`ft857d_channels.csv`)
+1. Download ADMS-4 free from Yaesu's website
+2. Open ADMS-4 → click the **Memory** tab
+3. Export one channel first to verify column order matches your version
+4. **File → Import** → select `ft857d_channels.csv`
+5. Connect radio via CAT cable → **Communications → Send to Radio**
+
+### FT-857D Channel Summary (35 channels)
+
+| CH | Name | Freq (MHz) | Mode | Notes |
+|----|------|-----------|------|-------|
+| 1 | 160m-LSB | 1.900 | LSB | 160m regional/evening |
+| 2 | 75m-LSB | 3.900 | LSB | 75m regional ragchew |
+| 3 | MI-ARES75 | 3.985 | LSB | Michigan ARES 75m primary |
+| 4 | 40m-LSB | 7.200 | LSB | 40m SSB calling |
+| 5 | MI-ARES40 | 7.185 | LSB | Michigan ARES 40m primary |
+| 6 | 40m-ALT | 7.290 | LSB | 40m alternate calling |
+| 7 | 20m-USB | 14.225 | USB | 20m SSB calling |
+| 8 | NATL-ARES | 14.265 | USB | National ARES/RACES HF |
+| 9 | 20m-MARI | 14.300 | USB | Maritime mobile net |
+| 10 | 15m-USB | 21.425 | USB | 15m SSB calling |
+| 11 | 10m-USB | 28.400 | USB | 10m SSB calling |
+| 12 | 10m-FM | 28.885 | FM | 10m FM simplex |
+| 13 | 10m-CALL | 29.600 | FM | 10m FM national calling |
+| 14 | 6m-USB | 50.125 | USB | 6m SSB calling — "magic band" |
+| 15 | 6m-FM | 52.525 | FM | 6m FM national calling |
+| 16–22 | 2m repeaters | 145–147 MHz | FM | Same as FTM-300D channels 1–7 |
+| 23–29 | 70cm repeaters | 442–444 MHz | FM | Same as FTM-300D channels 8–14 |
+| 30 | CALL-2M | 146.520 | FM | National 2m simplex calling |
+| 31 | CALL-70 | 446.000 | FM | National 70cm simplex calling |
+| 32 | MI-SEOC | 145.760 | FM | Michigan State EOC |
+| 33 | WX-WWF34 | 162.475 | FM | NOAA Weather — primary |
+| 34 | WX-WXK81 | 162.550 | FM | NOAA Weather — Jackson/Eaton |
+| 35 | SPLX-2M | 146.460 | FM | Alternate 2m simplex |
+
+> **Note on 6m and 10m repeaters:** No permanent FM repeaters were found in the immediate Athens area for these bands. Activity on 6m and 10m is propagation-dependent — use the simplex/calling frequencies and monitor when conditions open up.
 
 ---
 
